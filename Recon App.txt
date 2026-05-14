@@ -1,0 +1,11 @@
+1. This app will run locally on my laptop. 
+2. This app should provide a proof-of-authorization step such as a check box 
+3. Single user is fine
+4. The app should execute native tools on the server via containers
+5. I have permission/ability to use a local agent but it should also be file-based
+6. I will have an API key to GitHub
+7. No restrictions
+8. All of these are important, accuracy and ease of use are also important
+9. All three
+10. Active recon should not be disabled by default 
+11. No targets should be blocked

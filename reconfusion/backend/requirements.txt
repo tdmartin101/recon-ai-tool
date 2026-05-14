@@ -1,0 +1,61 @@
+# FastAPI and web framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# Database
+sqlalchemy==2.0.25
+alembic==1.13.1
+psycopg2-binary==2.9.9
+
+# Redis and job queue
+redis==5.0.1
+rq==1.16.1
+
+# HTTP client and API interactions
+httpx==0.26.0
+requests==2.31.0
+
+# Data validation
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# Security and cryptography
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-dotenv==1.0.0
+
+# Docker SDK
+docker==7.0.0
+
+# DNS operations
+dnspython==2.4.2
+
+# Web scraping and parsing
+beautifulsoup4==4.12.2
+lxml==5.1.0
+
+# Archive and compression
+python-dateutil==2.8.2
+
+# PDF generation
+playwright==1.41.1
+markdown==3.5.2
+
+# XML parsing
+defusedxml==0.7.1
+
+# GitHub API
+PyGithub==2.1.1
+
+# Shodan API
+shodan==1.31.0
+
+# YAML for configuration
+pyyaml==6.0.1
+
+# Logging and monitoring
+python-json-logger==2.0.7
+
+# Utilities
+click==8.1.7

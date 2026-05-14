@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Courier New', monospace;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: #00ff00;
+  background-color: #000000;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #000000;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 255, 0, 0.03) 0px,
+      transparent 1px,
+      transparent 2px,
+      rgba(0, 255, 0, 0.03) 3px
+    );
+}
+
+#root {
+  width: 100%;
+  background: #000000;
+}
+
+/* Matrix-style scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  background: #000000;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+  border-left: 1px solid #ff0000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff0000;
+  border: 1px solid #00ff00;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #cc0000;
+}
+
+/* Matrix text glow effect */
+.matrix-glow {
+  text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+}
+
+.matrix-red-glow {
+  text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+}
+
+/* Glitch effect */
+@keyframes glitch {
+  0% {
+    text-shadow: 0.05em 0 0 #ff0000, -0.05em -0.025em 0 #00ff00;
+  }
+  15% {
+    text-shadow: -0.05em -0.025em 0 #ff0000, 0.025em 0.025em 0 #00ff00;
+  }
+  50% {
+    text-shadow: 0.025em 0.05em 0 #ff0000, 0.05em 0 0 #00ff00;
+  }
+  100% {
+    text-shadow: -0.025em 0 0 #ff0000, -0.025em -0.025em 0 #00ff00;
+  }
+}
+
+.glitch {
+  animation: glitch 0.3s infinite;
+}
+
+@layer components {
+  .btn {
+    @apply px-6 py-3 rounded font-bold transition-all duration-300 border-2;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  
+  .btn-primary {
+    @apply bg-black border-red-600 text-red-500 hover:bg-red-600 hover:text-black;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+  }
+  
+  .btn-primary:hover {
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+  }
+  
+  .btn-secondary {
+    @apply bg-black border-green-500 text-green-500 hover:bg-green-500 hover:text-black;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+  }
+  
+  .btn-danger {
+    @apply bg-red-900 border-red-500 text-red-500 hover:bg-red-600 hover:text-black;
+  }
+  
+  .card {
+    @apply bg-black rounded-lg border-2 border-red-600 p-6;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+  }
+  
+  .card-green {
+    @apply bg-black rounded-lg border-2 border-green-500 p-6;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+  }
+  
+  .input {
+    @apply w-full px-4 py-3 border-2 border-green-500 rounded
+           bg-black text-green-500
+           focus:outline-none focus:border-red-500 focus:shadow-lg;
+    font-family: 'Courier New', monospace;
+    box-shadow: inset 0 0 10px rgba(0, 255, 0, 0.1);
+  }
+  
+  .input:focus {
+    box-shadow: inset 0 0 10px rgba(255, 0, 0, 0.2), 0 0 20px rgba(255, 0, 0, 0.4);
+  }
+  
+  .label {
+    @apply block text-sm font-bold text-green-500 mb-2 uppercase tracking-wider;
+  }
+  
+  .terminal {
+    @apply bg-black border-2 border-green-500 p-4 rounded font-mono text-sm;
+    color: #00ff00;
+    box-shadow: inset 0 0 20px rgba(0, 255, 0, 0.1);
+  }
+  
+  .vulnerability-critical {
+    @apply text-red-500 font-bold;
+    text-shadow: 0 0 10px #ff0000;
+  }
+  
+  .vulnerability-high {
+    @apply text-orange-500 font-bold;
+  }
+  
+  .vulnerability-medium {
+    @apply text-yellow-500;
+  }
+  
+  .vulnerability-low {
+    @apply text-green-500;
+  }
+}
+
+/* Scanning animation */
+@keyframes scan-line {
+  0% {
+    top: 0%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+.scanning {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanning::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #ff0000, transparent);
+  animation: scan-line 2s linear infinite;
+  box-shadow: 0 0 10px #ff0000;
+}
+
+/* Matrix rain effect for background */
+@keyframes matrix-rain {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.matrix-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.05;
+}

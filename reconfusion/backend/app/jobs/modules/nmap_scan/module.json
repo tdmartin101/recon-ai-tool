@@ -1,0 +1,20 @@
+{
+  "id": "nmap_scan",
+  "name": "Nmap Port Scanner",
+  "type": "active",
+  "version": "1.0.0",
+  "description": "Port scanning, service detection, and OS fingerprinting using Nmap",
+  "docker_image": "instrumentisto/nmap:latest",
+  "inputs": {
+    "targets": {
+      "type": "array",
+      "description": "List of IPs or CIDRs to scan"
+    },
+    "profile": {
+      "type": "string",
+      "enum": ["quick", "standard", "full"],
+      "default": "standard"
+    }
+  },
+  "artifacts": ["nmap.xml", "nmap.txt"]
+}
